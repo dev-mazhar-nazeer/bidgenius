@@ -1,26 +1,337 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap'); */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* --font-poppins: 'Poppins', sans-serif; */
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --color-primary:        #1B3FE8;
+  --color-primary-hover:  #1535CC;
+  --color-primary-light:  #EEF2FF;
+  --color-accent:         #00D4AA;
+  --color-accent-light:   #E6FBF7;
+  --color-dark:           #0A0F2E;
+  --color-surface:        #FFFFFF;
+  --color-surface-2:      #F8F9FF;
+  --color-surface-3:      #F1F3FC;
+  --color-border:         #E4E8F8;
+  --color-text-primary:   #0A0F2E;
+  --color-text-secondary: #5A6490;
+  --color-text-muted:     #9BA5CC;
+  --color-success:        #00C07A;
+  --color-warning:        #F59E0B;
+  --color-danger:         #EF4444;
+  --radius-card:          12px;
+  --radius-btn:           8px;
+  --shadow-sm:            0 1px 3px rgba(27,63,232,0.06);
+  --shadow-md:            0 4px 16px rgba(27,63,232,0.08);
+  --shadow-lg:            0 8px 32px rgba(27,63,232,0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    font-family: var(--font-jakarta);
+    background-color: #F8F9FF;
+    color: #0A0F2E;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    /* font-family: var(--font-poppins); */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    height: 40px;
+    background: #1B3FE8;
+    color: #fff;
+    border-radius: 8px;
+    font-family: var(--font-poppins);
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 12px rgba(27,63,232,0.25);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: #1535CC;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(27,63,232,0.35);
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    height: 40px;
+    background: #fff;
+    color: #1B3FE8;
+    border-radius: 8px;
+    font-family: var(--font-poppins);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #E4E8F8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn-secondary:hover {
+    background: #EEF2FF;
+    border-color: #1B3FE8;
+  }
+
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    height: 40px;
+    background: #00D4AA;
+    color: #0A0F2E;
+    border-radius: 8px;
+    font-family: var(--font-poppins);
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-accent:hover {
+    background: #00bfa0;
+    transform: translateY(-1px);
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #E4E8F8;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: #5A6490;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover {
+    background: #EEF2FF;
+    border-color: #1B3FE8;
+    color: #1B3FE8;
+  }
+
+  .link-btn {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1B3FE8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border: 1px solid #E4E8F8;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #E4E8F8;
+  }
+
+  .card-title {
+    font-family: var(--font-poppins);
+    font-size: 15px;
+    font-weight: 700;
+    color: #0A0F2E;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: #9BA5CC;
+    margin-top: 2px;
+  }
+
+  /* ── STAT CARDS — ::before pseudo can't be done in Tailwind ── */
+  .stat-card {
+    background: #fff;
+    border: 1px solid #E4E8F8;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+  .stat-card:hover {
+    box-shadow: 0 4px 16px rgba(27,63,232,0.08);
+    transform: translateY(-2px);
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+  .stat-card.blue::before  { background: #1B3FE8; }
+  .stat-card.teal::before  { background: #00D4AA; }
+  .stat-card.green::before { background: #00C07A; }
+  .stat-card.amber::before { background: #F59E0B; }
+
+  .stat-value {
+    font-family: var(--font-poppins);
+    font-size: 28px;
+    font-weight: 700;
+    color: #0A0F2E;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12.5px;
+    color: #9BA5CC;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-up    { background: #E6FAF2; color: #00C07A; }
+  .badge-down  { background: #FEE2E2; color: #EF4444; }
+  .badge-won   { background: #E6FAF2; color: #00C07A; }
+  .badge-sent  { background: #EEF2FF; color: #1B3FE8; }
+  .badge-draft { background: #F1F3FC; color: #9BA5CC; }
+  .badge-lost  { background: #FEE2E2; color: #EF4444; }
+
+  /* ── NAV — rgba/active shadow can't be done in Tailwind ── */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: rgba(255,255,255,0.55);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .nav-item:hover {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.9);
+  }
+  .nav-item.active {
+    background: #1B3FE8;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(27,63,232,0.4);
+  }
+
+  /* ── GRADIENTS — Tailwind se bilkul nahi hoti ── */
+  .usage-card {
+    background: linear-gradient(135deg, #0A0F2E 0%, #162060 100%);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .usage-bar {
+    background: linear-gradient(90deg, #1B3FE8, #00D4AA);
+    border-radius: 10px;
+    height: 6px;
+  }
+
+  .pro-tips-card {
+    background: linear-gradient(135deg, #0A0F2E 0%, #162060 100%) !important;
+    border-color: transparent !important;
+  }
+
+  /* ── LIST ITEMS — child selector hover Tailwind se nahi hota ── */
+  .proposal-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    border-bottom: 1px solid #E4E8F8;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .proposal-item:last-child { border-bottom: none; }
+  .proposal-item:hover { background: #F8F9FF; }
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid #E4E8F8;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    text-align: left;
+  }
+  .action-item:hover {
+    border-color: #1B3FE8;
+    background: #EEF2FF;
+  }
+  /* Child selector — Tailwind nahi kar sakta */
+  .action-item:hover .action-icon {
+    background: #1B3FE8;
+    color: #fff;
+  }
+
+  .action-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #F1F3FC;
+    color: #1B3FE8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .activity-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 11px 20px;
+    border-bottom: 1px solid #E4E8F8;
+  }
+  .activity-item:last-child { border-bottom: none; }
 }
